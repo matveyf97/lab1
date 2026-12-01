@@ -34,6 +34,7 @@ int main(){
                 } else if (!readStation(station)){
                     return 0;
                 }
+                break;
             case 3:
                 if (pipe.name.empty()){
                     cout << "труба еще не добавлена\n";
@@ -65,7 +66,7 @@ int main(){
                 cout << (saveData(pipe, station) ? "сохранено в data.txt\n" : "не удалось сохранить данные\n");
                 break;
             case 7:
-                cout << "загрузка\n";
+                cout << (loadData(pipe, station) ? "загружено из data.txt\n" : "не удалось загрузить данные\n");
                 break;
             case 0:
                 cout << "выход\n";

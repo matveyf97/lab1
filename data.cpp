@@ -35,5 +35,58 @@ bool saveData(const Pipe& pipe, const Station& station){
     return static_cast<bool>(out);
 }
 
+bool fieldEnded(istream& in){
+    int next = in.peek();
+    return next == char_traits<char>::eof() || isspace(next);
 
+}
 
+bool readSavedName(istream& in, string& name){
+    in >> ws;
+    return in.peek() == '"' && (in >> quoted(name)) && fieldEnded(in) && validName(name);
+}
+
+bool readFlag(istream& in, int& flag){
+    return (in >> flag) && (flag == 0 || flag == 1) && fieldEnded(in);
+
+}
+
+bool loadPipe(istream& in, Pipe& pipe) { 
+    int repair; 
+    if (!readSavedName(in, pipe.name) || !(in >> pipe.length) || !fieldEnded(in) || !(in >> pipe.diameter) || !fieldEnded(in) || !readFlag(in, repair)) {
+        return false; 
+    }
+    pipe.inRepair = (repair == 1);
+    return true;
+}
+
+bool loadStation(istream& in, Station& station) {
+    if (!readSavedName(in, station.name) || !(in >> station.totalWorkshops) || !fieldEnded(in) || !(in >> station.activeWorkshops) || !fieldEnded(in) || !(in >> station.stationClass) || !fieldEnded(in)) {
+        return false;
+    }
+    return station.totalWorkshops > 0 && station.activeWorkshops >= 0 && station.activeWorkshops <= station.totalWorkshops && station.stationClass > 0;
+}
+
+bool loadData(Pipe& pipe, Station& station){ 
+    ifstream in ("data.txt");
+    if (!in){
+        return false;
+    }
+    Pipe newPipe;
+    Station newStation;
+    int hasPipe;
+    int hasStation;
+    if (!readFlag(in, hasPipe) || (hasPipe == 1 && !loadPipe(in, newPipe))) {
+        return false;
+    }
+    if (!readFlag(in, hasStation) || (hasStation == 1 && !loadStation(in, newStation))) {
+        return false;
+    }
+    in >> ws;
+    if (!in.eof() || in.bad()) {
+        return false;
+    }
+    pipe = newPipe;
+    station = newStation;
+    return true;
+}

@@ -4,6 +4,8 @@
 #include "pipe.hpp"
 #include "utils.hpp"
 #include "station.hpp"
+#include "data.hpp"
+
 using namespace std;
 
 
@@ -60,7 +62,7 @@ int main(){
                 }
                 break;
             case 6:
-                cout << "сохранение\n";
+                cout << (saveData(pipe, station) ? "сохранено в data.txt\n" : "не удалось сохранить данные\n");
                 break;
             case 7:
                 cout << "загрузка\n";

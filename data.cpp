@@ -86,7 +86,11 @@ bool loadData(Pipe& pipe, Station& station){
     if (!in.eof() || in.bad()) {
         return false;
     }
-    pipe = newPipe;
-    station = newStation;
+    if (hasPipe == 1) {
+        pipe = newPipe;
+    }
+    if (hasStation == 1) {
+        station = newStation;
+    }
     return true;
 }

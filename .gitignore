@@ -68,5 +68,7 @@ Testing/
 .cache/
 
 .vscode/
-main.dSYM/
-main
+*.dSYM/
+/main
+/pipe
+.DS_Store
